@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuminaTech | Soluciones Digitales Avanzadas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+    <a class="skip-link skip-link-secondary" href="#primary-navigation">Saltar a la navegación</a>
+    <header class="navbar">
+        <div class="nav-container">
+            <a class="brand" href="#inicio" onclick="navigateTo('inicio'); return false;">Lumina<span>Tech</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Abrir menú</button>
+            <nav id="primary-navigation" aria-label="Navegación principal" tabindex="-1">
+                <ul class="nav-links">
+                    <li><a href="#inicio" aria-current="page" onclick="navigateTo('inicio'); return false;">Inicio</a></li>
+                    <li><a href="#quienes-somos" onclick="navigateTo('quienes-somos'); return false;">La Empresa</a></li>
+                    <li class="dropdown">
+                        <button type="button" class="dropbtn" aria-expanded="false" aria-controls="service-menu">Servicios <span class="arrow" aria-hidden="true">▼</span></button>
+                        <div class="dropdown-content" id="service-menu" hidden>
+                            <a href="#servicios" onclick="navigateTo('servicios'); return false;">Desarrollo Web a Medida</a>
+                            <a href="#servicios" onclick="navigateTo('servicios'); return false;">Inteligencia Artificial</a>
+                            <a href="#servicios" onclick="navigateTo('servicios'); return false;">Posicionamiento SEO</a>
+                        </div>
+                    </li>
+                    <li><a href="#productos" onclick="navigateTo('productos'); return false;">Productos</a></li>
+                    <li><button class="cart-button" type="button" onclick="openCart()" aria-label="Abrir carrito"><span aria-hidden="true">🛒</span> <span>Carrito</span> <b id="cart-count" aria-live="polite" aria-atomic="true">0</b></button></li>
+                    <li><button type="button" class="btn-nav" onclick="openModal('contacto', 'general')">Contacto</button></li>
+                    <li class="language-control">
+                        <label for="language-selector">Idioma</label>
+                        <select id="language-selector" name="language">
+                            <option value="es">Español</option>
+                            <option value="en">English</option>
+                            <option value="fr">Français</option>
+                        </select>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="accessibility-tools" aria-label="Opciones de accesibilidad">
+            <span>Accesibilidad:</span>
+            <button type="button" id="text-smaller">Disminuir texto</button>
+            <button type="button" id="text-reset">Tamaño normal</button>
+            <button type="button" id="text-larger">Aumentar texto</button>
+            <button type="button" id="contrast-toggle" aria-pressed="false">Alto contraste</button>
+            <button type="button" id="speech-toggle" aria-pressed="false">Lectura por voz</button>
+            <button type="button" id="speech-stop" disabled>Detener lectura</button>
+            <p class="accessibility-help">Actívala y pasa el cursor, pulsa o enfoca un texto para oírlo. No lee toda la página a la vez.</p>
+        </section>
+        <p id="page-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+        
+        <section id="inicio" class="view active" aria-labelledby="home-title">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 id="home-title" tabindex="-1">Transformación Digital para el <span class="highlight">Futuro</span></h1>
+                    <p>Diseñamos, desarrollamos y escalamos soluciones tecnológicas de alto rendimiento para empresas que buscan liderar su sector.</p>
+                    <div class="hero-buttons">
+                        <button type="button" class="btn-primary" onclick="navigateTo('servicios')">Ver servicios y precios</button>
+                        <button type="button" class="btn-secondary" onclick="navigateTo('quienes-somos')">Nuestra Filosofía</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="metrics-banner" aria-label="Resultados de LuminaTech">
+                <div class="metric"><h2>+150</h2><p>Proyectos Entregados</p></div>
+                <div class="metric"><h2>98%</h2><p>Satisfacción</p></div>
+                <div class="metric"><h2>24/7</h2><p>Soporte Técnico</p></div>
+            </section>
+
+            <section class="video-section container page-padding" aria-labelledby="video-title">
+                <h2 id="video-title" class="section-title">Conoce LuminaTech</h2>
+                <p class="section-subtitle">Reproduce el vídeo y selecciona el idioma de la página y de los subtítulos.</p>
+                <div class="video-frame">
+                    <iframe id="youtube-video"
+                        src="https://www.youtube-nocookie.com/embed/9RdqtUlse58?enablejsapi=1&amp;hl=es&amp;cc_lang_pref=es&amp;cc_load_policy=1&amp;controls=1&amp;rel=0"
+                        title="Vídeo de LuminaTech (subtítulos en español si están disponibles)"
+                        lang="es"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+                </div>
+                <p class="video-caption-note">Los subtítulos dependen de las pistas que haya publicado el canal. También puedes activarlos o cambiar su idioma desde los controles de YouTube.</p>
+                <p><a class="video-fallback-link" href="https://www.youtube.com/watch?v=9RdqtUlse58" target="_blank" rel="noopener noreferrer">Si el reproductor no carga, abre el vídeo en YouTube (nueva pestaña).</a></p>
+            </section>
+        </section>
+
+        <section id="servicios" class="view" aria-labelledby="services-title" hidden>
+            <div class="container page-padding">
+                <div class="catalog-heading">
+                    <div>
+                        <span class="eyebrow">SERVICIOS PROFESIONALES</span>
+                        <h2 id="services-title" class="section-title section-title-left" tabindex="-1">Soluciones listas para impulsar tu negocio</h2>
+                    </div>
+                    <p class="catalog-note">Elige un servicio y registra un pedido de demostración.</p>
+                </div>
+                <div class="cards-grid">
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">💻</div>
+                        <span class="service-tag">Más elegido</span>
+                        <h3>Desarrollo Web a Medida</h3>
+                        <p>Una web rápida, responsive y preparada para convertir visitas en clientes.</p>
+                        <div class="product-bottom">
+                            <strong>899,00 € <small>pago único</small></strong>
+                            <button type="button" class="btn-primary" data-add-to-cart="web" aria-label="Añadir Desarrollo Web a Medida al carrito">Añadir al carrito</button>
+                        </div>
+                    </article>
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">🤖</div>
+                        <h3>Automatización con IA</h3>
+                        <p>Automatiza tareas repetitivas y mejora la atención con inteligencia artificial.</p>
+                        <div class="product-bottom">
+                            <strong>599,00 € <small>pago único</small></strong>
+                            <button type="button" class="btn-primary" data-add-to-cart="ia" aria-label="Añadir Automatización con IA al carrito">Añadir al carrito</button>
+                        </div>
+                    </article>
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">🚀</div>
+                        <h3>Posicionamiento SEO</h3>
+                        <p>Optimización técnica y de contenidos para que tus clientes te encuentren.</p>
+                        <div class="product-bottom">
+                            <strong>249,00 € <small>/ mes</small></strong>
+                            <button type="button" class="btn-primary" data-add-to-cart="seo" aria-label="Añadir Posicionamiento SEO al carrito">Añadir al carrito</button>
+                        </div>
+                    </article>
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">🎨</div>
+                        <h3>Diseño UX/UI</h3>
+                        <p>Interfaces claras y atractivas que hacen que cada interacción sea sencilla.</p>
+                        <div class="product-bottom">
+                            <strong>449,00 € <small>pago único</small></strong>
+                            <button type="button" class="btn-primary" data-add-to-cart="design" aria-label="Añadir Diseño UX/UI al carrito">Añadir al carrito</button>
+                        </div>
+                    </article>
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">☁️</div>
+                        <h3>Migración a la nube</h3>
+                        <p>Lleva tus sistemas a la nube con un plan seguro, ordenado y sin interrupciones.</p>
+                        <div class="product-bottom">
+                            <strong>699,00 € <small>pago único</small></strong>
+                            <button type="button" class="btn-primary" data-add-to-cart="cloud" aria-label="Añadir Migración a la nube al carrito">Añadir al carrito</button>
+                        </div>
+                    </article>
+                    <article class="card service-card">
+                        <div class="card-icon" aria-hidden="true">🛠️</div>
+                        <h3>Soporte Premium</h3>
+                        <p>Asistencia técnica prioritaria para mantener tu negocio siempre operativo.</p>
+                        <div class="product-bottom">
+                            <strong>99,00 € <small>/ mes</small></strong>
+                            <button type="button" class="btn-primary" data-add-to-cart="support" aria-label="Añadir Soporte Premium al carrito">Añadir al carrito</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== QUIÉNES SOMOS =================== -->
+        <section id="quienes-somos" class="view" aria-labelledby="about-title" hidden>
+            <div class="container page-padding">
+                <h2 id="about-title" class="section-title" tabindex="-1">Sobre LuminaTech</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3>Nuestra Historia y Misión</h3>
+                        <p>Fundada por pioneros en el sector tecnológico, LuminaTech nació con el propósito de democratizar el acceso a la tecnología empresarial de alto nivel. Creemos que cada empresa tiene un potencial oculto que puede desbloquearse mediante el software adecuado.</p>
+                        <p>No somos solo proveedores; somos tus <strong>socios tecnológicos</strong>. Nos integramos en tus procesos para entender tu negocio desde dentro.</p>
+                        
+                        <h3 class="mt-2">Nuestros Valores</h3>
+                        <ul class="custom-list">
+                            <li><strong>Transparencia:</strong> Comunicación clara en cada fase del proyecto.</li>
+                            <li><strong>Excelencia:</strong> Código limpio, escalable y seguro.</li>
+                            <li><strong>Innovación:</strong> Uso de frameworks de última generación.</li>
+                        </ul>
+                    </div>
+                    <div class="about-image">
+                        <!-- Placeholder visual para imagen de oficina -->
+                        <div class="image-placeholder" role="img" aria-label="Ilustración del equipo LuminaTech">
+                            <p>🏢 Equipo LuminaTech</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== PRODUCTOS =================== -->
+        <section id="productos" class="view" aria-labelledby="products-title" hidden>
+            <div class="container page-padding">
+                <h2 id="products-title" class="section-title" tabindex="-1">Productos Destacados</h2>
+                <p class="section-subtitle">Soluciones "Plug & Play" listas para implementar en tu empresa.</p>
+                
+                <div class="cards-grid">
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">☁️</div>
+                        <h3>Lumina CRM</h3>
+                        <p>Gestiona tus clientes, automatiza correos y analiza tus ventas desde un único panel en la nube.</p>
+                        <div class="product-bottom">
+                            <strong>29,00 € <small>/ mes</small></strong>
+                            <button type="button" class="btn-primary" data-add-to-cart="crm" aria-label="Añadir Lumina CRM al carrito">Añadir al carrito</button>
+                        </div>
+                        <button type="button" class="btn-text" data-product-details="crm">Ver características <span aria-hidden="true">➔</span></button>
+                    </article>
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">🛡️</div>
+                        <h3>DataShield Pro</h3>
+                        <p>Sistema de copias de seguridad automatizadas y encriptadas para proteger la información de tu empresa.</p>
+                        <div class="product-bottom">
+                            <strong>49,00 € <small>/ mes</small></strong>
+                            <button type="button" class="btn-primary" data-add-to-cart="shield" aria-label="Añadir DataShield Pro al carrito">Añadir al carrito</button>
+                        </div>
+                        <button type="button" class="btn-text" data-product-details="shield">Ver características <span aria-hidden="true">➔</span></button>
+                    </article>
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">📈</div>
+                        <h3>Analytics Hub</h3>
+                        <p>Dashboard centralizado que conecta tus cuentas de Google, Meta y ERP para reportes en tiempo real.</p>
+                        <div class="product-bottom">
+                            <strong>39,00 € <small>/ mes</small></strong>
+                            <button type="button" class="btn-primary" data-add-to-cart="analytics" aria-label="Añadir Analytics Hub al carrito">Añadir al carrito</button>
+                        </div>
+                        <button type="button" class="btn-text" data-product-details="analytics">Ver características <span aria-hidden="true">➔</span></button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="dynamicModal" class="modal" aria-hidden="true">
+        <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+            <button type="button" class="close-btn" onclick="closeModal()" aria-label="Cerrar ventana">&times;</button>
+            <div id="modal-body">
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h2>LuminaTech</h2>
+                <p>Innovando hoy el mañana.</p>
+            </div>
+            <div>
+                <h2>Legal</h2>
+                <p><span>Aviso Legal</span> | <span>Privacidad</span> | <a href="/admin.html">Base de datos</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
